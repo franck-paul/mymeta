@@ -94,7 +94,7 @@ abstract class MyMetaField extends MyMetaEntry
      *
      * @param MetaRecord $post the post resultset
      */
-    public function postHeader($post = null, bool $standalone = false): string
+    public function postHeader(?MetaRecord $post = null, bool $standalone = false): string
     {
         return '';
     }

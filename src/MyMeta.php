@@ -273,7 +273,7 @@ class MyMeta
      *
      * @param      array<string>|string  $ids    The identifiers
      */
-    public function delete($ids): void
+    public function delete(string|array $ids): void
     {
         if (!is_array($ids)) {
             $ids = [$ids];
@@ -293,7 +293,7 @@ class MyMeta
      * @param      array<string>|string     $ids      The identifiers
      * @param      bool                     $enabled  The enabled
      */
-    public function setEnabled($ids, bool $enabled): void
+    public function setEnabled(string|array $ids, bool $enabled): void
     {
         if (!is_array($ids)) {
             $ids = [$ids];
