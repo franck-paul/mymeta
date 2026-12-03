@@ -5,6 +5,8 @@
 [![Issues](https://img.shields.io/github/issues/franck-paul/mymeta)](https://github.com/franck-paul/mymeta/issues)
 [![License](https://img.shields.io/github/license/franck-paul/mymeta)](https://github.com/franck-paul/mymeta/blob/main/LICENSE)
 
+## Présentation
+
 Ce plugin permet d'ajouter dans l'interface de création/édition de billets un certain nombre de métadonnées spécialisées, dont le type est choisi par l'utilisateur. De la même manière que les tags, il est possible d'ajouter des métadonnées spécifiques à un blog particulier, et de les éditer facilement.
 
 Le plugin se compose de 2 parties :
@@ -32,6 +34,8 @@ Le plugin se compose de 2 parties :
 
 ## Les balises de template
 
+Pour `MyMetaTypePrompt`, `MyMetaValue`, `MyMetaURL` et `EntryMyMetaValue`, l’attribut `type` reste accepté comme alias déprécié de `id`.
+
 ### MyMetaData
 
 `<tpl:MyMetaData>...</tpl:MyMetaData>`
@@ -54,7 +58,7 @@ Récupère l'ensemble des valeurs de mymeta pour le mymeta en cours
 
 #### Contextes d'utilisation
 
-* Au sein de blocs où le contexte "posts" est défini (tpl:Entries par exemple)    
+* Dans une boucle qui expose le contexte des billets, comme `tpl:Entries`.
 * Dans le template post.html
 
 #### Paramètres
@@ -97,15 +101,11 @@ Affiche le type de métadonnée (qui est l'ID du mymeta, et correspond au meta_t
 
 #### Paramètres
 
-* id (facultatif) : identifiant du mymeta
-* type : identique à type, déprécié
+* id (facultatif) : identifiant du mymeta dont afficher l’invite
 
 #### Description
 
-Affiche l'invite d'un mymeta (s'il est activé):
-
-* Si id est spécifié, affiche l'invite du mymeta correspondant
-* Sinon, affiche l'invite du mymeta dans le contexte de la page ou de la boucle tpl:MyMetaData
+Affiche l’invite de la métadonnée courante, ou celle correspondant à `id` si cet attribut est renseigné.
 
 ### MyMetaValue
 
@@ -113,20 +113,16 @@ Affiche l'invite d'un mymeta (s'il est activé):
 
 #### Contextes d'utilisation
 
-* dans une boucle tpl:MyMetaData
-* dans les templates mymetas.html et mymeta.html
+* Dans la boucle `tpl:MyMetaData`.
+* Dans les templates `mymetas.html` et `mymeta.html`.
 
 #### Paramètres
 
-* id (facultatif) : identifiant du mymeta
-* type : identique à type, déprécié
+* id (facultatif) : identifiant du mymeta dont afficher la valeur
 
 #### Description
 
-Affiche la valeur d'un mymeta (s'il est activé):
-
-* Si id est spécifié, affiche la valeur du mymeta correspondant
-* Sinon, affiche la valeut du mymeta dans le contexte de la page ou de la boucle tpl:MyMetaData
+Affiche la valeur de la métadonnée courante, ou celle correspondant à `id` si cet attribut est renseigné.
 
 **Note**: cette balise a un comportement différent dans MyMeta 0.3. Dans un contexte de billet, en 0.4, il faut utiliser tpl:EntryMyMetaValue
 
@@ -136,20 +132,15 @@ Affiche la valeur d'un mymeta (s'il est activé):
 
 #### Contextes d'utilisation
 
-* dans une boucle tpl:MyMetaData
-* dans les templates mymetas.html et mymeta.html
+* Dans les templates `mymetas.html` et `mymeta.html`, ou dans une boucle de métadonnées.
 
 #### Paramètres
 
-* id (facultatif) : identifiant du mymeta
-* type : identique à type, déprécié
+* id (facultatif) : identifiant du mymeta dont afficher l’URL
 
 #### Description
 
-Affiche l'URL d'un mymeta (s'il est activé):
-
-* Si id est spécifié, affiche l'URL du mymeta correspondant
-* Sinon, affiche la valeut du mymeta dans le contexte de la page ou de la boucle tpl:MyMetaData
+Affiche l’URL de la métadonnée courante, ou celle correspondant à `id` si cet attribut est renseigné.
 
 ### EntryMyMetaValue
 
@@ -157,13 +148,12 @@ Affiche l'URL d'un mymeta (s'il est activé):
 
 #### Contextes d'utilisation
 
-* Au sein de blocs où le contexte "posts" est défini (tpl:Entries par exemple)
+* Au sein d’un bloc de liste de billets, par exemple `tpl:Entries`.
 * Dans le template post.html
 
 #### Paramètres
 
-* id (obligatoire): identifiant du mymeta
-* type : identique à type, déprécié
+* id (obligatoire) : identifiant du mymeta dont afficher la valeur
 
 #### Description
 
