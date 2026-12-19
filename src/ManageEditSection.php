@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\mymeta;
@@ -108,7 +109,7 @@ class ManageEditSection
         }
 
         $page_title = __('Edit section') . ' ' . $section->prompt;
-        $head       = App::backend()->page()->jsPageTabs('mymeta');
+        $head       = App::backend()->page()->jsPageTabs('mymeta') . App::backend()->page()->jsConfirmClose('section_edit');
 
         App::backend()->page()->openModule(My::name(), $head);
 
@@ -142,15 +143,15 @@ class ManageEditSection
                     ->class('form-buttons')
                     ->items([
                         (new Submit('saveconfig', __('Save'))),
-                        ... My::hiddenFields([
+                        ...My::hiddenFields([
                             'm'         => 'editsection',
                             'mymeta_id' => $id,
                         ]),
                         (new Button(['back'], __('Back')))
-                            ->class(['go-back','reset','hidden-if-no-js']),
+                            ->class(['go-back', 'reset', 'hidden-if-no-js']),
                     ]),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->closeModule();
     }

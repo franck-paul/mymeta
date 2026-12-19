@@ -175,7 +175,7 @@ class ManageEdit
             My::redirect();
         }
 
-        $head = App::backend()->page()->jsPageTabs('mymeta');
+        $head = App::backend()->page()->jsPageTabs('mymeta') . App::backend()->page()->jsConfirmClose('meta-edit');
 
         App::backend()->page()->openModule(My::name(), $head);
 

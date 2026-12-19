@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\mymeta;
@@ -150,7 +151,8 @@ class Manage
          * @var        array<string>
          */
         $order = [];
-        if (empty($_POST['mymeta_order'])
+        if (
+            empty($_POST['mymeta_order'])
             && !empty($_POST['order'])
             && is_array($_POST['order'])
         ) {
@@ -238,8 +240,9 @@ class Manage
         // Head
 
         $head = App::backend()->page()->jsLoad('js/jquery/jquery-ui.custom.js') .
-        App::backend()->page()->jsLoad('js/jquery/jquery.ui.touch-punch.js') .
-        My::jsLoad('_meta_lists.js');
+            App::backend()->page()->jsLoad('js/jquery/jquery.ui.touch-punch.js') .
+            My::jsLoad('_meta_lists.js') .
+            App::backend()->page()->jsConfirmClose('newsep_form');
 
         App::backend()->page()->openModule(My::name(), $head);
 
@@ -417,7 +420,7 @@ class Manage
                                 ]))
                             ->tbody((new Tbody('mymeta-list'))
                                 ->rows([
-                                    ... $metadata($all_metadata, $stats),
+                                    ...$metadata($all_metadata, $stats),
                                 ])),
                         (new Div())
                             ->class('two-cols')
@@ -435,7 +438,7 @@ class Manage
                                 (new Para())
                                     ->items([
                                         (new Submit('saveorder', __('Save order'))),
-                                        ... My::hiddenFields([
+                                        ...My::hiddenFields([
                                             'mymeta_order' => '',
                                         ]),
                                     ]),
@@ -457,7 +460,7 @@ class Manage
                                             ->label((new Label(__('New metadata:'), Label::IL_TF))
                                                 ->class('classic')),
                                         (new Submit('new', __('Create the metadata'))),
-                                        ... My::hiddenFields([
+                                        ...My::hiddenFields([
                                             'm' => 'edit',
                                         ]),
                                     ]),
@@ -475,12 +478,12 @@ class Manage
                                             ->label((new Label(__('New section:'), Label::IL_TF))
                                                 ->class('classic')),
                                         (new Submit('newsep', __('Create the section'))),
-                                        ... My::hiddenFields(),
+                                        ...My::hiddenFields(),
                                     ]),
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->closeModule();
     }
