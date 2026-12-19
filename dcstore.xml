@@ -1,11 +1,11 @@
 <modules xmlns:da="http://dotaddict.org/da/">
   <module id="mymeta">
     <name>My Meta</name>
-    <version>12.0</version>
+    <version>12.1</version>
     <author>Bruno Hondelatte and contributors</author>
     <desc>User-defined metadata management in posts</desc>
-    <date>2026-11-08T10:18:14+0100</date>
-    <file>https://github.com/franck-paul/mymeta/releases/download/12.0/plugin-mymeta-12.0.zip</file>
+    <date>2026-12-19T10:45:36+0100</date>
+    <file>https://github.com/franck-paul/mymeta/releases/download/12.1/plugin-mymeta-12.1.zip</file>
     <da:dcmin>2.40</da:dcmin>
     <da:details>https://dotclear.org/plugin/detail/mymeta</da:details>
     <da:support>https://github.com/franck-paul/mymeta</da:support>
