@@ -17,9 +17,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'My Meta',
         'User-defined metadata management in posts',
         'Bruno Hondelatte and contributors',
-        '12.0',
+        '12.1',
         [
-            'date'     => '2026-11-08T10:18:14+0100',
+            'date'     => '2026-12-19T10:45:36+0100',
             'requires' => [
                 ['core', '2.40'],
                 ['TemplateHelper'],
