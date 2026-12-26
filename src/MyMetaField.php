@@ -11,6 +11,7 @@
  * @copyright Jean-Christian Denis, Franck Paul
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\mymeta;
@@ -47,7 +48,7 @@ abstract class MyMetaField extends MyMetaEntry
     /**
      * @var bool|null|array<string>
      */
-    public $post_types;
+    public null|bool|array $post_types;
 
     public function __construct(string $id = '')
     {
