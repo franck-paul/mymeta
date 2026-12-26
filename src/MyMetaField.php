@@ -48,7 +48,7 @@ abstract class MyMetaField extends MyMetaEntry
     /**
      * @var bool|null|array<string>
      */
-    public null|bool|array $post_types;
+    public null|bool|array $post_types = null;
 
     public function __construct(string $id = '')
     {
