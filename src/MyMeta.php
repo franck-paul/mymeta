@@ -147,7 +147,7 @@ class MyMeta
      */
     public function getTypesAsCombo(): ?array
     {
-        return MyMeta::$typesCombo;
+        return self::$typesCombo;
     }
 
     /**
@@ -317,8 +317,8 @@ class MyMeta
      */
     public function newMyMeta(string $type = 'string', string $id = ''): ?MyMetaField
     {
-        if (!empty(MyMeta::$types[$type])) {
-            $mymeta_class = MyMeta::$types[$type]['object'];
+        if (!empty(self::$types[$type])) {
+            $mymeta_class = self::$types[$type]['object'];
             /**
              * @var MyMetaField
              */
